@@ -1,8 +1,27 @@
-# DATA 260 Group 1: Airbnb-Style Rental & Booking Platform
+# StayNest: Airbnb-Style Rental Platform
 
-Distributed microservices project for **DATA 260 Distributed Systems**, San José State University.
+A distributed rental and booking platform built by a six-person team for **DATA 260 Distributed Systems**, San José State University, Fall 2026.
 
 React frontend · six FastAPI microservices · MySQL · MongoDB · Redis · Apache Kafka (KRaft) · Docker Compose
+
+This is my portfolio copy. The original team repository is [venkatasaibhavanay/DATA260-PROJECT-GROUP1-AIRBNB](https://github.com/venkatasaibhavanay/DATA260-PROJECT-GROUP1-AIRBNB).
+
+## My contribution: user and host accounts
+
+I (Nathan Pak) owned the [`user-service`](backend/user-service/), its React pages, and part of the shared setup used by the other services.
+
+- **API:** 12 REST endpoints for signup, login, logout, guest and host profiles, guest search and photo upload.
+- **Security:** bcrypt password hashing, JWT sign-in, role-based access for guests, hosts and admins, token revocation on logout, and a limit on failed logins.
+- **Kafka:** publishes `user.registered` and `guest.deleted`, and consumes property, booking and message events to keep profile counters current. If Kafka is down, signup returns an error instead of saving an account other services never hear about.
+- **Tests:** API, worker and shared-module tests that run in seconds without Docker, using an in-memory database.
+
+| What | Path |
+| --- | --- |
+| Service code | [`backend/user-service/app/`](backend/user-service/app/) |
+| Tests | [`backend/user-service/tests/`](backend/user-service/tests/), [`tests/`](tests/) |
+| React pages | [`frontend/src/pages/users/`](frontend/src/pages/users/) |
+| Database schema | [`docs/schema/user-service.md`](docs/schema/user-service.md) |
+| Shared auth and errors | [`shared/auth/`](shared/auth/), [`shared/errors/`](shared/errors/) |
 
 ---
 
@@ -14,7 +33,7 @@ React frontend · six FastAPI microservices · MySQL · MongoDB · Redis · Apac
 | Sanjana Reddy Katham | Property & Search | `property-service` | 8111 |
 | Venkata Sai Bhavana Yarrapragada | Booking & Reservations | `booking-service` | 8121 |
 | Srija Taduri | Messaging & Reviews | `messaging-review-service` | 8131 |
-| Angela Wai | Agentic AI & Recommendations | `ai-service` | 8141 |
+| Angela Wei | Agentic AI & Recommendations | `ai-service` | 8141 |
 | Eric Zhao | Analytics & Observability | `analytics-service` | 8151 |
 
 Details: [docs/TEAM_RESPONSIBILITIES.md](docs/TEAM_RESPONSIBILITIES.md)
@@ -73,8 +92,8 @@ Check what you have: `./scripts/check-prereqs.sh`
 ## Quick start (any laptop)
 
 ```bash
-git clone https://github.com/venkatasaibhavanay/data260-group1-airbnb.git
-cd data260-group1-airbnb
+git clone https://github.com/paknathan/staynest.git
+cd staynest
 
 ./scripts/setup-env.sh        # creates .env with random local passwords (git-ignored)
 ./scripts/setup-python.sh     # creates .venv and installs backend dependencies
